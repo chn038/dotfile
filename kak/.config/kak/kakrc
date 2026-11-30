@@ -72,7 +72,6 @@ hook global BufSetOption filetype=latex %{
     set-option buffer lsp_servers %{
 		[ltex-ls-plus]
         command = "ltex-ls-plus"
-        args = ["--log-file=/tmp/ltex-ls-plus.log"]
         root_globs = [".git", ".hg", "makefile"]
         [ltex-ls-plus.settings.ltex]
         completionEnable = true
@@ -118,7 +117,6 @@ hook global BufSetOption filetype=markdown %{
 
 		[ltex-ls-plus]
         command = "ltex-ls-plus"
-        args = ["--log-file=/tmp/ltex-ls-plus.log"]
         root_globs = [".git", ".hg"]
     }
 }
