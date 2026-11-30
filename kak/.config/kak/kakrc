@@ -27,6 +27,8 @@ map global user b ':b '
 eval %sh{kak-lsp}
 lsp-enable
 
+set-option global lsp_show_hover_format 'printf "%s\n%s" "${lsp_info}" "${lsp_diagnostics}"'
+
 set-option global modelinefmt "%opt{lsp_modeline} %opt{modelinefmt}"
 
 map global user l ':enter-user-mode lsp<ret>' -docstring 'LSP mode'
@@ -46,8 +48,10 @@ map global object d '<a-semicolon>lsp-diagnostic-object error warning<ret>' -doc
 map global object D '<a-semicolon>lsp-diagnostic-object error<ret>' -docstring 'LSP errors'
 
 remove-hooks global lsp-filetype-python
+remove-hooks global lsp-filetype-latex
+remove-hooks global lsp-filetype-markdown
 
-hook -group lsp-filetype-python global BufSetOption filetype=python %{
+hook global BufSetOption filetype=python %{
     set-option buffer lsp_servers %{
         [ruff]
         args = ["server", "--quiet"]
@@ -56,13 +60,66 @@ hook -group lsp-filetype-python global BufSetOption filetype=python %{
         [ruff.settings._.globalSettings]
         organizeImports = true
         fixAll = true
-    }
 
-    set-option -add buffer lsp_servers %{
         [ty]
         args = ["server"]
         root_globs = ["pyproject.toml", "setup.py", "poetry.lock", ".git", ".hg"]
         settings_section = "_"
+    }
+}
+
+hook global BufSetOption filetype=latex %{
+    set-option buffer lsp_servers %{
+		[ltex-ls-plus]
+        command = "ltex-ls-plus"
+        args = ["--log-file=/tmp/ltex-ls-plus.log"]
+        root_globs = [".git", ".hg", "makefile"]
+        [ltex-ls-plus.settings.ltex]
+        completionEnable = true
+        [ltex-ls-plus.settings.ltex.additionalRules]
+        enablePickyRules = true
+        [ltex-ls-plus.settings.ltex.diagnosticSeverity]
+        default = "warning"
+        PASSIVE_VOICE = "information"
+
+        [texlab]
+        root_globs = [".git", ".hg", "makefile"]
+        [texlab.settings.texlab]
+        # See https://github.com/latex-lsp/texlab/wiki/Configuration
+        #
+        # Preview configuration for zathura with SyncTeX search.
+        # For other PDF viewers see https://github.com/latex-lsp/texlab/wiki/Previewing
+        forwardSearch.executable = "zathura"
+        forwardSearch.args = [
+            "%p",
+            "--synctex-forward", # Support texlab-forward-search
+            "%l:1:%f",
+            "--synctex-editor-command", # Inverse search: use Control+Left-Mouse-Button to jump to source.
+            """
+                sh -c '
+                    echo "
+                        evaluate-commands -client %%opt{texlab_client} %%{
+                            evaluate-commands -try-client %%opt{jumpclient} %%{
+                                edit -- %%{input} %%{line}
+                            }
+                        }
+                    " | kak -p $kak_session
+                '
+            """,
+        ]
+     }
+}
+
+hook global BufSetOption filetype=markdown %{
+    set-option buffer lsp_servers %{
+        [marksman]
+        root_globs = [".marksman.toml"]
+        args = ["server"]
+
+		[ltex-ls-plus]
+        command = "ltex-ls-plus"
+        args = ["--log-file=/tmp/ltex-ls-plus.log"]
+        root_globs = [".git", ".hg"]
     }
 }
 
@@ -76,3 +133,4 @@ hook global WinSetOption filetype=(c-family|python|markdown|latex) %{
 }
 
 lsp-inlay-hints-enable global
+lsp-inlay-diagnostics-enable global
