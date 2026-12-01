@@ -20,8 +20,6 @@ complete-command sh shell
 
 map global user f ':find-file '
 
-map global user y '<a-|>wl-copy<ret>'
-
 map global user b ':b '
 
 eval %sh{kak-lsp}
