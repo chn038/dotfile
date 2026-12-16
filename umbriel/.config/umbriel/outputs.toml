@@ -8,8 +8,8 @@ position = [0, 0]
 min_workspaces = 1
 
 [output."BOE NE156FHM-NX6 Unknown"]
+enabled = true
 mode = "1920x1080@144"
-position = [2560, 0]
+position = [0, 0]
 sdr_white = 195
-min_workspaces = 1
 workspace_axis = "vertical"

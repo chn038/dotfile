@@ -128,5 +128,4 @@ hook global WinSetOption filetype=(c-family|python|markdown|latex) %{
   }
 }
 
-lsp-inlay-hints-enable global
 lsp-inlay-diagnostics-enable global
