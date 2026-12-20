@@ -9,6 +9,21 @@ keybinds preset="unlock-first" secondary="Ctrl Alt"{
         bind "left" { GoToPreviousSession; SwitchToMode "locked"; }
         bind "right" { GoToNextSession; SwitchToMode "locked"; }
     }
+	shared_except "locked" {
+		bind "y" {
+			LaunchOrFocusPlugin "file:~/.config/zellij/plugins/harpoon.wasm" {
+				floating true; move_to_focused_tab true;
+			};
+			SwitchToMode "locked";
+		}
+	}
+	locked {
+		bind "Ctrl b" {
+			LaunchOrFocusPlugin "file:~/.config/zellij/plugins/harpoon.wasm" {
+				floating true; move_to_focused_tab true;
+			};
+		}
+	}
 }
 
 // Plugin aliases - can be used to change the implementation of Zellij
@@ -35,6 +50,7 @@ plugins {
 // eg. "https://example.com/my-plugin.wasm"
 load_plugins {
     zellij:link
+    "file:~/.config/zellij/plugins/harpoon.wasm"
 }
 web_client {
     font "monospace"
@@ -412,7 +428,7 @@ show_startup_tips false
 // host_notification_protocol "auto"
 scroll_buffer_size 100000
 copy_command "wl-copy"
-focus_follows_mouse true
+focus_follows_mouse false
 mouse_click_through true
 terminal {
     font "FiraCode Nerd Font Mono"

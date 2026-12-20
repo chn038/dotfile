@@ -1,5 +1,6 @@
+source "%val{config}/harpoon.kak"
 eval %sh{kak-tree-sitter -dks --init $kak_session -vv}
-colorscheme tokyo-night
+colorscheme catppuccin-mocha
 
 set-option global tabstop 4
 set-option global indentwidth 4
@@ -18,9 +19,15 @@ complete-command find-file shell-script-candidates %{fd . -H -I -s -t f}
 define-command sh -params .. %{fifo -name '*SHELL*' -script %{ eval "$@"} -- %arg{@} }
 complete-command sh shell
 
-map global user f ':find-file '
+hook global BufCreate .* %{
+    set-option buffer autoreload true
+}
 
+map global user f ':find-file '
 map global user b ':b '
+map global user a ':harpoon-add<ret>'
+map global user e ':harpoon-show-list<ret>'
+map global user m ':harpoon-nav '
 
 eval %sh{kak-lsp}
 lsp-enable
@@ -48,6 +55,7 @@ map global object D '<a-semicolon>lsp-diagnostic-object error<ret>' -docstring '
 remove-hooks global lsp-filetype-python
 remove-hooks global lsp-filetype-latex
 remove-hooks global lsp-filetype-markdown
+
 
 hook global BufSetOption filetype=python %{
     set-option buffer lsp_servers %{
