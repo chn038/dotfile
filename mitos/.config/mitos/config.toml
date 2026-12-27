@@ -1,0 +1,65 @@
+theme = "rose_pine"
+
+[editor]
+line-number = 'relative'
+
+[editor.cursor]
+highlight-line = true
+highlight-column = true
+
+[editor.completion]
+trigger-delay = 50
+
+[editor.inline-completion]
+trigger-delay = 30
+
+[editor.files.save]
+insert-final-newline = false
+
+[editor.rainbow-brackets]
+enable = true
+
+[editor.command-line]
+show = "auto"
+
+[editor.lsp.progress]
+enable = true
+
+[editor.lsp.inlay-hints]
+enable = true
+
+[editor.auto-pairs]
+enable = false
+
+[editor.rulers]
+columns = [80]
+
+[editor.whitespace]
+render = "trailing"
+
+[editor.indent-guides]
+render = true
+character = "│"
+skip-levels = 1
+
+[editor.soft-wrap]
+enable = true
+wrap-indicator = "↪ "
+wrap-at-text-width = true
+
+[editor.inline-blame]
+show = 'all-lines'
+
+[editor.diagnostics.inline]
+cursor-line = 'hint'
+other-lines = 'warning'
+
+[editor.spelling]
+languages = ['en_US']
+
+[editor.completion.word]
+trigger-length = 5
+
+[commands.":make"]
+commands = [':sh make %arg{0}']
+desc = "Run make, extra argument is passed to make"

@@ -1,0 +1,12 @@
+[language-server.ruff]
+args = ['server', '--quiet']
+root_globs = ['pyproject.toml', 'setup.py', 'uv.lock', '.git', '.hg']
+
+[language-server.ruff.config]
+organizeImports = true
+fixAll = true
+
+[[language]]
+name = 'python'
+language-servers = ['ruff', 'ty']
+
