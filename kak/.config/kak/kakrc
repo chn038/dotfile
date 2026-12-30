@@ -1,6 +1,6 @@
 source "%val{config}/harpoon.kak"
 eval %sh{kak-tree-sitter -dks --init $kak_session -vv}
-colorscheme catppuccin-mocha
+colorscheme rose-pine
 
 set-option global tabstop 4
 set-option global indentwidth 4

@@ -47,8 +47,11 @@ enable = true
 wrap-indicator = "↪ "
 wrap-at-text-width = true
 
-[editor.inline-blame]
-show = 'all-lines'
+[editor.file-picker]
+hidden = false
+ignore = false
+git-ignore = false
+max-depth = 10
 
 [editor.diagnostics.inline]
 cursor-line = 'hint'

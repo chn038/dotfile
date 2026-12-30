@@ -224,6 +224,8 @@ accel_profile = "flat"
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
+"Mod+Shift+z" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true }
+
 # Change layouts
 "Mod+M" = "workspace-set-layout master"
 "Mod+N" = "workspace-set-layout scrolling"
