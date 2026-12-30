@@ -13,6 +13,9 @@ trigger-delay = 50
 [editor.inline-completion]
 trigger-delay = 30
 
+[editor.files]
+persistent-undo = true
+
 [editor.files.save]
 insert-final-newline = false
 
