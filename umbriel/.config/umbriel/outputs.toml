@@ -3,7 +3,6 @@
 # values in an including file override every include.
 
 [output."BNQ BenQ EX3210R ETR9P00321SL0"]
-enabled = true
 mode = "2560x1440@144.006"
 position = [0, 0]
 vrr = "fullscreen"
@@ -12,7 +11,6 @@ sdr_white = 195
 min_workspaces = 1
 
 [output."BOE NE156FHM-NX6 Unknown"]
-enabled = false
 mode = "1920x1080@144"
 position = [2560, 0]
 sdr_white = 195
